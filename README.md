@@ -1,9 +1,9 @@
-# Desafio: Implementação de Estrutura com Docker Compose
-# PUC Minas - 2026
-# Disciplina: CONTEINERIZAÇÃO E ORQUESTRAÇÃO COM KUBERNETES
-# Aluna: Adriana Maria Santos Viana - código de aluno: 1513674
-
 # Guess Game com Docker Compose
+
+**Desafio:** Implementação de Estrutura com Docker Compose  
+**Instituição:** PUC Minas - 2026  
+**Disciplina:** Conteinerização e Orquestração com Kubernetes  
+**Aluna:** Adriana Maria Santos Viana (código de aluno: 1513674)
 
 ## Enunciado
 
