@@ -1,0 +1,61 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile-backend
+      args:
+        PYTHON_VERSION: ${PYTHON_VERSION}
+    restart: unless-stopped
+    deploy:
+      replicas: 3
+    environment:
+      FLASK_DB_TYPE: postgres
+      FLASK_DB_HOST: postgres
+      FLASK_DB_PORT: 5432
+      FLASK_DB_NAME: ${POSTGRES_DB}
+      FLASK_DB_USER: ${POSTGRES_USER}
+      FLASK_DB_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - back
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NODE_VERSION: ${NODE_VERSION}
+        NGINX_VERSION: ${NGINX_VERSION}
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - front
+      - back
+
+  postgres:
+    image: postgres:${POSTGRES_VERSION}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - back
+
+networks:
+  front:
+  back:
+
+volumes:
+  postgres_data:
