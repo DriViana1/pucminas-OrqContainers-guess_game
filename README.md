@@ -43,7 +43,7 @@ Rotas do backend:
 
 ## Acesso
 
-Depois do `docker compose up`, acesse:
+Depois do `docker compose up -d`, acesse:
 
 **http://localhost:8080**
 
@@ -78,7 +78,7 @@ Navegador ───────────────┐
 
 ```
 .
-├── docker-compose.yaml      # orquestra os serviços
+├── docker-compose.yml       # orquestra os serviços
 ├── .env                     # versões das imagens e credenciais do banco
 ├── Dockerfile-backend       # imagem do backend Flask
 ├── .dockerignore
@@ -196,8 +196,6 @@ curl http://localhost:8080/api/health        # {"status":"ok"}
 for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:8080/api/health; done
 for n in 1 2 3; do echo "backend-$n: $(docker logs guess_game-backend-$n 2>&1 | grep -c 'GET /health')"; done
 
-adrianaviana@Adrianas-MacBook-Pro guess_game % for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:8080/api/health; done
-adrianaviana@Adrianas-MacBook-Pro guess_game % for n in 1 2 3; do echo "backend-$n: $(docker logs guess_game-backend-$n 2>&1 | grep -c 'GET /health')"; done
 backend-1: 6
 backend-2: 9
 backend-3: 15
@@ -238,7 +236,7 @@ docker compose up -d
 curl -X POST -H 'Content-Type: application/json' \
   -d '{"guess":"sabedoria"}' http://localhost:8080/api/guess/vNqbw9tf
 
-adrianaviana@Adrianas-MacBook-Pro guess_game % curl -X POST -H 'Content-Type: application/json' \
+curl -X POST -H 'Content-Type: application/json' \
   -d '{"guess":"sabedoria"}' http://localhost:8080/api/guess/vNqbw9tf
 {"result":"Correct"}
 ```
